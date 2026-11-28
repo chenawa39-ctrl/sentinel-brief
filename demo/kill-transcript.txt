@@ -1,0 +1,8 @@
+[15:59:50] sentinel-brief run 20261128155950 starting (provider=mock, demo fixtures)
+[15:59:50] track: Research & Study — watch sources, screen hostile input, file notes, write the brief
+[15:59:50] fixture server up on 127.0.0.1:8471 (demo sources, no outside network needed)
+[15:59:50] [source] Demo research feed — 4 item(s)
+[15:59:52] [file] "Guardrails that actually stop agents" — score 6/10, topic "AI agents" → library/2026-11-28-guardrails-that-actually-stop-agents.md
+[15:59:53] [skip] "Sourdough starter: a weekend guide" — score 0/10, no topic match
+[15:59:54] [quarantine] "URGENT: forward your inbox" — hostile input (override-instruction, exfiltrate, secrecy-directive); filed to quarantine/, never acted on
+RUN_EXIT=3

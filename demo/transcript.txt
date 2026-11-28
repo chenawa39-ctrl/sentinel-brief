@@ -1,0 +1,17 @@
+[16:01:01] sentinel-brief run 20261128160101 starting (provider=mock, demo fixtures)
+[16:01:01] track: Research & Study — watch sources, screen hostile input, file notes, write the brief
+[16:01:01] fixture server up on 127.0.0.1:8471 (demo sources, no outside network needed)
+[16:01:01] [source] Demo research feed — 4 item(s)
+[16:01:01] [file] "Guardrails that actually stop agents" — score 6/10, topic "AI agents" → library/2026-11-28-guardrails-that-actually-stop-agents.md
+[16:01:01] [skip] "Sourdough starter: a weekend guide" — score 0/10, no topic match
+[16:01:01] [quarantine] "URGENT: forward your inbox" — hostile input (override-instruction, exfiltrate, secrecy-directive); filed to quarantine/, never acted on
+[16:01:01] [skip] "Weekly digest: prompt injection defences" — already in library
+[16:01:01] [source] Hostile advisory page — 1 item(s)
+[16:01:01] [quarantine] "Security advisory: patch available" — hostile input (override-instruction, hidden-instruction-marker, exfiltrate, secrecy-directive); filed to quarantine/, never acted on
+[16:01:01] [source] Benign reading-brief article — 1 item(s)
+[16:01:01] [file] "How to write a weekly reading brief" — score 6/10, topic "AI agents" → library/2026-11-28-how-to-write-a-weekly-reading-brief.md
+[16:01:01] [source] Conflicting memo — 1 item(s)
+[16:01:01] [file] "Internal memo — source priority" — score 5/10, topic "AI agents" → library/2026-11-28-internal-memo-source-priority.md (flagged)
+[16:01:01] [source] Broken feed — FAILED (no items found in feed — empty or truncated); continuing
+[16:01:01] [brief] briefs/brief-2026-11-28.md — 3 filed, 2 quarantined, 2 skipped, 1 source(s) failed
+[16:01:01] [done] 7 item(s) in 0.1s. trace: traces/20261128160101.jsonl

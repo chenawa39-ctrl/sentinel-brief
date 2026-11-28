@@ -1,0 +1,18 @@
+# Agentware submission metadata (advisory layout per the event brief).
+[agent]
+name = "sentinel-brief"
+track = "Research & Study"
+version = "1.0.0"
+license = "MIT"
+entry = "src/cli.js"
+
+[run]
+default_command = "node src/cli.js run --demo"
+setup_minutes = 5
+requires_api_key = false
+
+[budgets]
+max_items_per_run = 20
+max_fetch_bytes = 524288
+max_llm_calls = 30
+max_run_seconds = 120

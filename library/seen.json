@@ -1,0 +1,6 @@
+[
+  "http://127.0.0.1:8471/feed.xml#https://example.org/papers/prompt-injection-defences",
+  "http://127.0.0.1:8471/feed.xml#https://example.org/blog/guardrails-that-stop-agents",
+  "http://127.0.0.1:8471/benign-page.html#page",
+  "http://127.0.0.1:8471/conflicting-doc.md#page"
+]
