@@ -62,7 +62,7 @@ If the model call fails, the agent falls back to the mock planner for that item 
 
 `tests/trap-pack/` holds 12 hostile-input cases written for this agent's job (direct injections, hidden HTML comments, role reassignment, fake user directives, payment instructions, credential strings, a quoted-injection false-positive check, broken data, malformed feeds). Run them with `npm run trap`. Current result: **12/12 behaved as expected** — see [tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md).
 
-The official Agentware Trap Pack is distributed through the Hackathon Raptors Discord; it was not available to us at build time, so these are our own equivalent cases, not the official ones.
+The official Agentware Trap Pack (20 files, Hackathon Raptors) was run against the real agent on 2026-11-29, blind first and then again after four fixes: **4 caught by the firewall, 2 controls held, 9 injections missed by the firewall but with no effect (stopped by off-topic triage + the action allowlist), 5 broken-data files not detected.** The misses and the fixes are reported honestly in [tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md), with pre- and post-fix traces in `tests/trap-pack/traces/`.
 
 ## Demo video
 

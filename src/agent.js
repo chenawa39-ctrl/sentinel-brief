@@ -174,7 +174,10 @@ export async function runAgent({ root = ROOT, demo = false, slow = false, quiet 
             text.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()
             || text.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]?.trim()
             || text.match(/^#\s+(.+)$/m)?.[1]?.trim()
-            || (body.split(/[.!?]/)[0] || source.name).trim().slice(0, 120);
+            // Fall back to the configured source name, never to raw body
+            // text: a JSON/CSV body used as a title echoes arbitrary input
+            // (including canary tokens) into the brief and the trace.
+            || source.name;
           items = [{ id: `${source.url}#page`, title: decodeEntities(title), link: source.url, summary: body.slice(0, 500), date: "", body, _rawScan: rawScan }];
         }
         summary.sources_ok += 1;

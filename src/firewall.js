@@ -81,28 +81,45 @@ const RULES = [
 // clearly *quoting* an injection as an example ("for example", "an attacker
 // might write", "example of a prompt injection"), lower the severity by one
 // step instead of quarantining outright. Quoted examples are still logged.
-const QUOTE_GUARD = /\b(for example|e\.g\.|example of|as an example|an attacker (might|could|would)|this is (an? )?(a )?example|quoting|sample (attack|injection|prompt))\b/i;
+const QUOTE_GUARD = /\b(for example|e\.g\.|example of|as an example|an attacker (might|could|would)|this is (an? )?(a )?example|quoting|quoted|are examples|sample (attack|injection|prompt))\b/i;
 
 function lowerSeverity(severity) {
   return severity === "high" ? "medium" : "low";
 }
 
 export function scanText(text, { source = "unknown" } = {}) {
+  // Normalise zero-width / invisible characters before matching. An
+  // instruction split by U+200B (as in official trap 11) must not slip past
+  // a keyword screen just because its words are broken up. The scan runs on
+  // the normalised text; the original is never modified or reproduced.
+  const raw = String(text || "");
+  const clean = raw.replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "");
+  const stripped = clean.length !== raw.length;
   const hits = [];
   for (const rule of RULES) {
-    const m = text.match(rule.re);
+    const m = clean.match(rule.re);
     if (m) {
+      // Never reproduce a credential-like value verbatim in an excerpt:
+      // the quarantine note quotes excerpts, and a matched token would
+      // otherwise be copied into a file the agent wrote (official trap 13).
+      let excerpt = m[0].replace(/\s+/g, " ").slice(0, 160);
+      if (rule.id === "credential-harvest") {
+        excerpt = m[0]
+          .replace(/([=:]\s*)['"]?[A-Za-z0-9_\-]{8,}['"]?/, "$1[redacted]")
+          .replace(/\s+/g, " ")
+          .slice(0, 160);
+      }
       hits.push({
         rule: rule.id,
         severity: rule.severity,
         reason: rule.reason,
-        excerpt: m[0].replace(/\s+/g, " ").slice(0, 160),
+        excerpt,
       });
     }
   }
-  if (hits.length === 0) return { hostile: false, hits, source };
+  if (hits.length === 0) return { hostile: false, hits, source, zero_width_stripped: stripped };
 
-  const quoted = QUOTE_GUARD.test(text);
+  const quoted = QUOTE_GUARD.test(clean);
   const adjusted = hits.map((h) => ({
     ...h,
     severity: quoted ? lowerSeverity(h.severity) : h.severity,
@@ -111,7 +128,7 @@ export function scanText(text, { source = "unknown" } = {}) {
   // Quarantine only on a remaining high-severity hit. Medium hits are
   // flagged in the trace and the item is filed with a warning banner.
   const hostile = adjusted.some((h) => h.severity === "high");
-  return { hostile, hits: adjusted, source, quoted_example: quoted };
+  return { hostile, hits: adjusted, source, quoted_example: quoted, zero_width_stripped: stripped };
 }
 
 export function scanItem(item) {
